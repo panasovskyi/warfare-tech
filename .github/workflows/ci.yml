@@ -1,6 +1,5 @@
 name: CI
 
-# Перевірки запускаються на pull request у main і на кожен push у develop
 on:
   pull_request:
     branches: [main]
@@ -66,6 +65,9 @@ jobs:
 
       - name: Lint
         run: npx eslint "{src,test}/**/*.ts"
+      
+      - name: Test
+        run: npm test
 
   ingestion:
     name: Ingestion
