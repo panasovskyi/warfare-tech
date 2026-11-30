@@ -82,7 +82,7 @@ src/
 
 ## Running locally
 
-You need Node.js 20.9 or newer and a PostgreSQL database.
+You need Node.js 20.19+ or 22.12+ (Prisma 7 sets the minimum) and a PostgreSQL database.
 
 ```bash
 npm install

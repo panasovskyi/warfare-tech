@@ -60,7 +60,7 @@ Ukrainian-language sources are rewritten in Ukrainian first and then translated.
 
 ## Running it locally
 
-You need Node.js 20.9 or newer and a PostgreSQL database.
+You need Node.js 20.19+ or 22.12+ (the CI runs on 22) and a PostgreSQL database.
 
 ### 1. API
 

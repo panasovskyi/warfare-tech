@@ -1,12 +1,14 @@
 import { Injectable } from '@nestjs/common';
 import { RegistrationPayload } from 'src/auth/schemas/registration.schema';
-import { UserService } from 'src/user/user.service';
+import { SALT_ROUNDS, UserService } from 'src/user/user.service';
 import bcrypt from 'bcrypt';
 import { ApiError } from 'src/exceptions/api-error.exception';
 import { User } from 'generated/prisma/client';
 import { JwtService } from '@nestjs/jwt';
 import { LoginResponse, TokenPayload } from 'src/auth/auth.types';
 import { LoginPayload } from 'src/auth/schemas/login.schema';
+
+const MOCK_PASSWORD_HASH = bcrypt.hashSync('mock-password', SALT_ROUNDS);
 
 @Injectable()
 export class AuthService {
@@ -28,7 +30,7 @@ export class AuthService {
     const user = await this.userService.findByEmailOrLogin(identifier);
     const isPasswordMatch = await bcrypt.compare(
       password,
-      user?.password || '',
+      user?.password ?? MOCK_PASSWORD_HASH,
     );
 
     if (!isPasswordMatch || !user) {
